@@ -27,15 +27,11 @@ const DownloadPage = () => {
   const [downloadUrl, setDownloadUrl] = useState('');
 
   const handlePlatformDownload = useCallback(
-    (platform: string, macArch?: string) => {
+    (platform: string) => {
       if (platform === 'windows') {
         window.location.href = links.windows;
       } else if (platform === 'mac') {
-        if (macArch === 'intel' && links.macosIntel) {
-          window.location.href = links.macosIntel;
-        } else {
-          window.location.href = links.macos;
-        }
+        window.location.href = links.macos;
       } else if (platform === 'linux') {
         window.location.href = links.linux;
       } else if (platform === 'android') {
@@ -96,12 +92,7 @@ const DownloadPage = () => {
         return;
       }
 
-      // Skip countdown for macOS as we need user to select architecture
-      if (os === 'mac') {
-        return;
-      }
-
-      // Start countdown for auto-download for non-macOS platforms
+      // Start countdown for auto-download
       const timer = setInterval(() => {
         setCountdown((prev) => {
           if (prev <= 1) {
@@ -140,7 +131,7 @@ const DownloadPage = () => {
       case 'windows':
         return 'Windows';
       case 'mac':
-        return 'macOS';
+        return 'macOS (Apple Silicon)';
       case 'linux':
         return 'Linux';
       case 'android':
@@ -152,7 +143,7 @@ const DownloadPage = () => {
     }
   };
 
-  const getDownloadFileName = (macArch?: string) => {
+  const getDownloadFileName = () => {
     let link = links.releases;
 
     switch (os) {
@@ -160,8 +151,7 @@ const DownloadPage = () => {
         link = links.windows;
         break;
       case 'mac':
-        link =
-          macArch === 'intel' ? links.macosIntel || links.macos : links.macos;
+        link = links.macos;
         break;
       case 'linux':
         link = links.linux;
@@ -277,51 +267,24 @@ const DownloadPage = () => {
                   </div>
                 ) : (
                   <div>
-                    {os === 'mac' ? (
-                      <div className="mb-4">
-                        <p className="mb-3 text-sm">
-                          Please select your Mac type:
-                        </p>
-                        <div className="flex justify-center space-x-4">
-                          <button
-                            onClick={() => handlePlatformDownload('mac', 'arm')}
-                            className="flex items-center justify-center rounded-lg bg-purple-600 px-6 py-2 font-medium text-white transition duration-300 hover:bg-purple-700"
-                          >
-                            <FaApple className="mr-2" />
-                            Mac with Apple Silicon
-                          </button>
-                          <button
-                            onClick={() =>
-                              handlePlatformDownload('mac', 'intel')
-                            }
-                            className="flex items-center justify-center rounded-lg bg-purple-600 px-6 py-2 font-medium text-white transition duration-300 hover:bg-purple-700"
-                          >
-                            <FaApple className="mr-2" />
-                            Mac with Intel Chip
-                          </button>
-                        </div>
-                      </div>
-                    ) : (
-                      <>
-                        <p className="mb-4">
-                          Your download will begin automatically in{' '}
-                          <span className="font-bold">{countdown}</span> seconds
-                        </p>
-                        <button
-                          onClick={initiateDownload}
-                          className="mx-auto flex items-center justify-center rounded-lg bg-purple-600 px-8 py-3 font-bold text-white transition duration-300 hover:bg-purple-700"
-                        >
-                          {os === 'android' ? (
-                            <FaAndroid className="mr-2" />
-                          ) : (
-                            <FaDownload className="mr-2" />
-                          )}
-                          Download Now{' '}
-                          {getDownloadFileName() &&
-                            `(${getDownloadFileName()})`}
-                        </button>
-                      </>
-                    )}
+                    <p className="mb-4">
+                      Your download will begin automatically in{' '}
+                      <span className="font-bold">{countdown}</span> seconds
+                    </p>
+                    <button
+                      onClick={initiateDownload}
+                      className="mx-auto flex items-center justify-center rounded-lg bg-purple-600 px-8 py-3 font-bold text-white transition duration-300 hover:bg-purple-700"
+                    >
+                      {os === 'android' ? (
+                        <FaAndroid className="mr-2" />
+                      ) : os === 'mac' ? (
+                        <FaApple className="mr-2" />
+                      ) : (
+                        <FaDownload className="mr-2" />
+                      )}
+                      Download Now{' '}
+                      {getDownloadFileName() && `(${getDownloadFileName()})`}
+                    </button>
                   </div>
                 )}
               </div>
@@ -340,21 +303,12 @@ const DownloadPage = () => {
                 <div className="rounded-lg bg-gray-50 p-4 text-center">
                   <FaApple className="mx-auto mb-2 text-2xl text-gray-700" />
                   <p className="font-medium">macOS</p>
-                  <div className="mt-1 flex justify-center space-x-2 text-sm">
-                    <button
-                      onClick={() => handlePlatformDownload('mac', 'arm')}
-                      className="text-purple-600 underline hover:text-purple-800"
-                    >
-                      Apple Silicon
-                    </button>
-                    <span className="text-gray-400">|</span>
-                    <button
-                      onClick={() => handlePlatformDownload('mac', 'intel')}
-                      className="text-purple-600 underline hover:text-purple-800"
-                    >
-                      Intel
-                    </button>
-                  </div>
+                  <button
+                    onClick={() => handlePlatformDownload('mac')}
+                    className="mt-1 text-sm text-purple-600 underline hover:text-purple-800"
+                  >
+                    Download (Apple Silicon)
+                  </button>
                 </div>
                 <div className="rounded-lg bg-gray-50 p-4 text-center">
                   <FaLinux className="mx-auto mb-2 text-2xl text-gray-700" />

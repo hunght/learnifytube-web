@@ -29,7 +29,6 @@ export type AppLinks = {
   macos: string;
   linux: string;
   releases: string;
-  macosIntel: string;
   linuxRpm: string;
   android: string;
   androidReleases: string;
@@ -179,12 +178,6 @@ export const buildAppLinks = (
       desktopVersion ? `learnifytube-electron_${desktopVersion}_amd64.deb` : '',
     ),
   releases: releasesUrl,
-  macosIntel:
-    findAssetUrl(desktopAssets, (name) => name.endsWith('-x64.dmg')) ??
-    buildDesktopFallbackUrl(
-      desktopVersion,
-      desktopVersion ? `LearnifyTube-${desktopVersion}-x64.dmg` : '',
-    ),
   linuxRpm:
     findAssetUrl(desktopAssets, (name) => name.endsWith('.rpm')) ??
     buildDesktopFallbackUrl(

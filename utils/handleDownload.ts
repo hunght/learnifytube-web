@@ -18,11 +18,7 @@ export const getPlatformDownloadUrl = (customAppLinks: AppLinks): string => {
   } else if (userAgent.indexOf('windows') !== -1) {
     return customAppLinks.windows;
   } else if (userAgent.indexOf('mac') !== -1) {
-    if (userAgent.indexOf('arm') !== -1) {
-      return customAppLinks.macos;
-    } else {
-      return customAppLinks.macosIntel || customAppLinks.macos;
-    }
+    return customAppLinks.macos;
   } else if (userAgent.indexOf('linux') !== -1) {
     return customAppLinks.linux;
   }

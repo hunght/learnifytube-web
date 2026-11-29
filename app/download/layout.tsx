@@ -4,7 +4,7 @@ export const metadata: Metadata = {
   title:
     'Download LearnifyTube - Free YouTube Downloader for Windows, macOS, Linux & Android',
   description:
-    'Download LearnifyTube for free. The smartest YouTube downloader for offline learning. Available for Windows, macOS (Apple Silicon & Intel), Linux, and Android. Open-source and privacy-focused.',
+    'Download LearnifyTube for free. The smartest YouTube downloader for offline learning. Available for Windows, macOS (Apple Silicon), Linux, and Android. Open-source and privacy-focused.',
   keywords:
     'download LearnifyTube, youtube downloader download, free youtube downloader, download videos, desktop app, Android APK, Windows, macOS, Linux, Apple Silicon, offline learning',
   openGraph: {
